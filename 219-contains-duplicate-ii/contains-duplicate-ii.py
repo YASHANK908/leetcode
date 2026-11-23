@@ -1,15 +1,10 @@
 class Solution:
-    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
-        s=set()
-        left=0
+    def containsNearbyDuplicate(self, nums: list[int], k: int) -> bool:
+        last_seen={}
 
-        for right in range(len(nums)):
-            while (right-left)>k:
-                s.remove(nums[left])
-                left+=1
-            if nums[right] in s:
+        for right,num in enumerate(nums):
+            if num in last_seen and right-last_seen[num]<=k:
                 return True
-            s.add(nums[right])
-            
-        return False    
+            last_seen[num]=right
+        return False
         
