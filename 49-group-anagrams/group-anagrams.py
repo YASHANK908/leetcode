@@ -4,11 +4,11 @@ class Solution:
         groups=defaultdict(list)
 
         for word in strs:
-            count=[0]*26
+            group=tuple(sorted(word))
+            groups[group].append(word)
+        return list(groups.values())
 
-            for ch in word:
-                count[ord(ch)-ord('a')]+=1
+
+
+
         
-            key=tuple(count)
-            groups[key].append(word)
-        return list(groups.values()) 
