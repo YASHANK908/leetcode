@@ -1,21 +1,21 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
-        def isvowel(c):
-            if c=='a' or c=='e' or c=='i' or c=='o' or c=='u':
-                return True
-            else:
-                return False
+        vowels="aeiou"
         left=0
-        count=0
-        maxcount=0
+        vow=0
+        maxvow=0
         for right in range(len(s)):
-            if isvowel(s[right]):
-                count+=1
+            if s[right] in vowels:
+                vow+=1
             if right-left+1==k:
-                maxcount=max(maxcount,count)
-            if right-left+1>=k:
-                if isvowel(s[left]):
-                    count-=1
-                left+=1
-        return maxcount
+                maxvow=max(maxvow,vow)
+
+           
+            if right-left+1>k:
+                
+                if s[left] in vowels:
+                    vow-=1
+                left+=1  
+            maxvow=max(maxvow,vow)
+        return maxvow
         
