@@ -1,11 +1,7 @@
-class Solution(object):
-    def intersection(self, nums1, nums2):
-        s1=set(nums1)
-        s=set()
-        for num in nums2:
-            if num in s1:
-                s.add(num)
-        return list(s)        
-        
-        
-        
+class Solution:
+    def intersection(self, nums1: list[int], nums2: list[int]) -> list[int]:
+        result=[]
+        for num in nums1:
+            if num in nums2 and num not in result:
+                result.append(num)
+        return result
