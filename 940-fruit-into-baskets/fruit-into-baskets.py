@@ -1,20 +1,17 @@
 class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
-        freq={}
-        left=0
-        maxlen=0
+        freq = {}
+        left = 0
+        max_length = 0
 
         for right in range(len(fruits)):
-            freq[fruits[right]]=freq.get(fruits[right],0)+1
-
+            fruit = fruits[right]
+            freq[fruit]=freq.get(fruit,0)+1
             while len(freq)>2:
                 freq[fruits[left]]-=1
-
                 if freq[fruits[left]]==0:
                     del freq[fruits[left]]
                 left+=1
-            maxlen=max(maxlen,right-left+1)
-        return maxlen
-
-
+            max_length=max(max_length,right-left+1)
+        return max_length
         
