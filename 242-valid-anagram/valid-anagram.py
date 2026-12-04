@@ -1,11 +1,10 @@
-from collections import Counter
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        c_s=Counter(s)
-        c_t=Counter(t)
-        
-        if c_s==c_t:
-            return True
-        else:
-            return False
+        freq1={}
+        freq2={}
+        for ch in s:
+            freq1[ch]=freq1.get(ch,0)+1
+        for ch in t:
+            freq2[ch]=freq2.get(ch,0)+1
+        return freq1==freq2
         
