@@ -1,18 +1,14 @@
-from collections import Counter
 class Solution:
     def intersect(self, nums1: list[int], nums2: list[int]) -> list[int]:
-        count=Counter(nums1)
+        freq={}
         result=[]
-        for num in nums2:
-            if count[num]>0:
-                result.append(num)
-                count[num]-=1
-        return result
 
-
-
-
-
-
+        for num in nums1:
+            freq[num]=freq.get(num,0)+1
         
+        for num in nums2:
+            if num in freq and freq[num]>0:
+                result.append(num)
+                freq[num]-=1
+        return result
         
