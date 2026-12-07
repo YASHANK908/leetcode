@@ -1,17 +1,21 @@
 class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
-        freq={}
-        maxfreq=0
-        maxlen=0
         left=0
+        count={}
+        
+        max_length=0
+        max_freq=0
         for right in range(len(s)):
-            freq[s[right]]=freq.get(s[right],0)+1
-            maxfreq=max(maxfreq,freq[s[right]])
-            while (right-left+1)-maxfreq>k:
-                freq[s[left]]-=1
-                if freq[s[left]]==0:
-                    del freq[s[left]]
+            count[s[right]]=count.get(s[right],0)+1
+            max_freq=max(max_freq,count[s[right]])
+            
+
+            while (right-left+1)-max_freq>k:
+                count[s[left]]-=1
+                if count[s[left]]==0:
+                    del count[s[left]]
                 left+=1
-            maxlen=max(maxlen,right-left+1)
-        return maxlen
+            max_length=max(max_length,right-left+1)
+        return max_length
+
         
