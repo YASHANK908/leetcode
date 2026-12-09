@@ -1,12 +1,13 @@
 class Solution:
-    def numSubarraysWithSum(self, nums: List[int], goal: int) -> int:
-        prefixmap={0:1}
+    def numSubarraysWithSum(self, nums: list[int], goal: int) -> int:
         count=0
-        Sum=0
-        for i in range(len(nums)):
-            Sum+=nums[i]
-            if Sum-goal in prefixmap:
-                count+=prefixmap[Sum-goal]
-            prefixmap[Sum]=prefixmap.get(Sum,0)+1
-        return count        
+        prefix_sum=0
+        freq={0:1}
+
+        for num in nums:
+            prefix_sum+=num
+            needed=prefix_sum-goal
+            count+=freq.get(needed,0)
+            freq[prefix_sum]=freq.get(prefix_sum,0)+1
+        return count
         
