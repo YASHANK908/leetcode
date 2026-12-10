@@ -1,20 +1,20 @@
-class Solution(object):
-    def searchMatrix(self, matrix, target):
-        if not matrix or not matrix[0]:
-            return []
-        m,n=len(matrix),len(matrix[0])        
-        l,r=0,m*n-1
+class Solution:
+    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+        rows=len(matrix)
+        cols=len(matrix[0])
+        left=0
+        right=rows*cols-1
 
-        while l<=r:
-            mid=(l+r)//2
-            val=matrix[mid//n][mid%n]
-            if val==target:
+        while left<=right:
+            mid=(left+right)//2
+            row=mid//cols
+            col=mid%cols
+
+            if matrix[row][col]==target:
                 return True
-            elif val<target:
-                l=mid+1
+            elif matrix[row][col]<target:
+                left=mid+1
             else:
-                r=mid-1
-        return False                
-
-
+                right=mid-1
+        return False
         
