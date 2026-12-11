@@ -1,25 +1,32 @@
-class Solution(object):
-    def findMedianSortedArrays(self, nums1, nums2):
+class Solution:
+    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:
         if len(nums1)>len(nums2):
             nums1,nums2=nums2,nums1
-        m,n=len(nums1),len(nums2)
-        total=m+n
-        half=(total+1)//2
+        
+        total=len(nums1)+len(nums2)
+        half=total//2
 
-        low,high=0,m
-        while low<=high:
-            i=(low+high)//2
-            j=half-i
+        left=0
+        right=len(nums1)
 
-            aleft=nums1[i-1] if i>0 else float('-inf')
-            aright=nums1[i] if i<m else float('inf')
-            bleft=nums2[j-1] if j>0 else float('-inf')
-            bright=nums2[j] if j<n else float('inf')
-            if aleft<=bright and bleft<=aright:
-                if total%2==1:
-                    return  max(aleft,bleft)   
-                return (max(aleft,bleft)+min(aright,bright))/2.0
-            elif aleft>bright:
-                high=i-1
+        while left<=right:
+            partition1=(left+right)//2
+            partition2=half-partition1
+
+            left1=(nums1[partition1-1] if partition1>0 else float('-inf'))
+            right1=(nums1[partition1] if partition1<len(nums1) else float('inf') )
+
+            left2=(nums2[partition2-1] if partition2>0 else float('-inf'))
+            right2=(nums2[partition2] if partition2<len(nums2) else float('inf'))
+
+            if left1<=right2 and left2<=right1:
+                if total%2==0:
+                    return (max(left1,left2)+min(right1,right2))/2
+                return min(right1,right2)
+            elif left1>right2:
+                right=partition1-1
             else:
-                low=i+1        
+                left=partition1+1
+        return 0.0
+                
+        
