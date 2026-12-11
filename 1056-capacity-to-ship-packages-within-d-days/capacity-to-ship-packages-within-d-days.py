@@ -1,21 +1,24 @@
 class Solution:
-    def shipWithinDays(self, weights: List[int], days: int) -> int:
-        left,right=max(weights),sum(weights)
+    def shipWithinDays(self, weights: list[int], days: int) -> int:
+        left=max(weights)
+        right=sum(weights)
 
-        while left<right:
-            mid =left+(right-left)//2
-            d=1
-            curr=0
-            for w in weights:
-                if curr+w>mid:
-                    d+=1
-                    curr=w
+        while left<=right:
+            capacity=(left+right)//2
+
+            current_load=0
+            current_days=1
+
+            for weight in weights:
+
+                if weight+current_load>capacity:
+                    current_days+=1
+                    current_load=weight
                 else:
-                    curr+=w
-            if d<=days:
-                right=mid
+                    current_load+=weight
+            if current_days<=days:
+                right=capacity-1
             else:
-                left=mid+1
-        return left
+                left=capacity+1
 
-        
+        return left
