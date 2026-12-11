@@ -1,25 +1,23 @@
 class Solution:
-    def splitArray(self, nums: List[int], k: int) -> int:
-        def cansplit(maxsum):
-            subarrays=1
-            currsum=0
-            for num in nums:
-                if currsum+num>maxsum:
-                    subarrays+=1
-                    currsum=num
-                else:
-                    currsum+=num
-            return subarrays<=k
-        
-        left,right=max(nums),sum(nums)
-        ans=right
+    def splitArray(self, nums: list[int], k: int) -> int:
+        left=max(nums)
+        right=sum(nums)
         while left<=right:
-            mid= left+(right-left)//2
-            if cansplit(mid):
-                ans=mid
-                right=mid-1
-            else:
-                left=mid+1
-        return ans
+            max_sum=(left+right)//2
 
-        
+            subarrays=1
+            current_sum=0
+
+            for num in nums:
+                if current_sum+num>max_sum:
+                    subarrays+=1
+                    current_sum=num
+                else:
+                    current_sum+=num
+            if subarrays<=k:
+                right=max_sum-1
+
+            else:
+                left=max_sum+1
+
+        return left
