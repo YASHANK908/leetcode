@@ -1,10 +1,11 @@
 class Solution:
-    def missingNumber(self, nums: List[int]) -> int:
+    def missingNumber(self, nums: list[int]) -> int:
         n=len(nums)
-        ans=n
-        for i in range(n):
-            ans^=i
-            ans^=nums[i]
-        return ans
-
+        result=0
+        for i in range(n+1):
+            result^=i
+        
+        for num in nums:
+            result^=num
+        return result
         
