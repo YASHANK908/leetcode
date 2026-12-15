@@ -1,9 +1,13 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        minprofit=prices[0]
-        maxprofit=0
+    def maxProfit(self, prices: list[int]) -> int:
+        max_profit=0
+        min_price=prices[0]
+        
         for i in range(1,len(prices)):
-            minprofit=min(minprofit,prices[i])
-            maxprofit=max(maxprofit,prices[i]-minprofit)
-        return maxprofit
+            if prices[i]<min_price:
+                min_price=prices[i]
+            profit=prices[i]-min_price
+            max_profit=max(max_profit,profit)
+        return max_profit
+
         
