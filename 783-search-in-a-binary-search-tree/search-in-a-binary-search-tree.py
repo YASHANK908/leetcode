@@ -5,14 +5,13 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def searchBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:
-        curr=root
-        while curr:
-            if curr.val==val:
-                return curr
-            elif val<curr.val:
-                curr=curr.left
-            else:
-                curr=curr.right
-        return None
+    def searchBST(self, root: TreeNode | None, val: int) -> TreeNode | None:
+        if root is None:
+            return None
+        if root.val==val:
+            return root
+        if val<root.val:
+            return self.searchBST(root.left,val)
+        if val>root.val:
+            return self.searchBST(root.right,val)
         
