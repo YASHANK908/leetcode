@@ -5,15 +5,15 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def sumNumbers(self, root: Optional[TreeNode]) -> int:
-        res=[]
-        def dfs(node,curr):
-            if not node:
+    def sumNumbers(self, root: TreeNode | None) -> int:
+        def dfs(node,current_number):
+            if node is None:
                 return 0
+            current_number=current_number*10+node.val
+
+            if node.left is None and node.right is None:
+                return current_number
             
-            curr=curr*10+node.val
-            if not node.left and not node.right:
-                return curr
-            return dfs(node.left,curr)+dfs(node.right,curr)
+            return (dfs(node.left,current_number)+dfs(node.right,current_number))
         return dfs(root,0)
-            
+        
