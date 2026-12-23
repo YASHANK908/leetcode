@@ -6,15 +6,27 @@
 #         self.right = right
 class Solution:
     def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
-        if not preorder or not inorder:
-            return None
-        
-        root_val=preorder[0]
-        root=TreeNode(root_val)
-        mid=inorder.index(root_val)
+        inorder_map={
+            value:index for index,value in enumerate(inorder)
+        }
 
-        root.left=self.buildTree(preorder[1:mid+1],inorder[:mid])
-        root.right=self.buildTree(preorder[mid+1:],inorder[mid+1:])
+        preorder_index=0
 
-        return root
+        def build(left,right):
+            nonlocal preorder_index
+            if left>right:
+                return None
+            
+            root_val=preorder[preorder_index]
+            preorder_index+=1
+
+            root=TreeNode(root_val)
+            mid=inorder_map[root_val]
+
+            root.left=build(left,mid-1)
+            root.right=build(mid+1,right)
+            return root
+        return build(0,len(inorder)-1)
+
+
         
