@@ -1,7 +1,9 @@
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
+        rows=len(grid)
+        cols=len(grid[0])
 
-        rows,cols=len(grid),len(grid[0])
+        count=0
 
         def dfs(row,col):
             if row<0 or row>=rows or col<0 or col>=cols or grid[row][col]=="0":
@@ -13,11 +15,11 @@ class Solution:
             dfs(row,col-1)
             dfs(row,col+1)
         
-        island=0
-
         for r in range(rows):
             for c in range(cols):
                 if grid[r][c]=="1":
-                    island+=1
+                    count+=1
                     dfs(r,c)
-        return island
+        return count
+
+        
