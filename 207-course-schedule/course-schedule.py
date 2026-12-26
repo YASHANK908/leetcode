@@ -1,27 +1,25 @@
-from collections import deque 
+from collections import deque
 class Solution:
-    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
-
-        graph=[[] for _ in range(numCourses)]
-
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        graph={i:[] for i in range(numCourses)}
         indegree=[0]*numCourses
-        for u,v in prerequisites:
-            graph[v].append(u)
-            indegree[u]+=1
-        
-        q=deque(i for i in range(numCourses) if indegree[i]==0)
 
-        total=0
+        for numCourse,prerequisite in prerequisites:
+            graph[prerequisite].append(numCourse)
+            indegree[numCourse]+=1
+        queue=deque()
+        for node in range(numCourses):
+            if indegree[node]==0:
+                queue.append(node)
+        completed=0
 
-        while q:
-            course=q.popleft()
-            total+=1
-            for nextcourse in graph[course]:
-                indegree[nextcourse]-=1
-                if indegree[nextcourse]==0:
-                    q.append(nextcourse)
-        return total==numCourses
+        while queue:
+            node=queue.popleft()
+            completed+=1
 
-
-
+            for neighbour in graph[node]:
+                indegree[neighbour]-=1
+                if indegree[neighbour]==0:
+                    queue.append(neighbour)
+        return completed==numCourses
         
