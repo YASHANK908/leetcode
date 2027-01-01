@@ -1,13 +1,8 @@
-class Solution(object):
-    def hIndex(self, citations):
+class Solution:
+    def hIndex(self, citations: list[int]) -> int:
         citations.sort(reverse=True)
-        h=0
-        for i,c in enumerate(citations,1):
-            if c>=i:
-                h=i
-            else:
-                break
-        return h            
-        
-        
-        
+        ans=0
+        for i in range(len(citations)):
+            if citations[i]>=i+1:
+                ans+=1
+        return ans
