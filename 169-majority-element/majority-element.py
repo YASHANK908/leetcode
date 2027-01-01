@@ -6,6 +6,7 @@ class Solution:
             count[num]=count.get(num,0)+1
         
         for num in nums:
-            if count[num]>n//2:
+            if count[num]>n/2:
                 return num
+
         
